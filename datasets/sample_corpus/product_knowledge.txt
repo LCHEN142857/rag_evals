@@ -1,0 +1,7 @@
+Generic product knowledge base
+
+Customers can request a refund within 30 days of purchase when the product has not been misused. Refund requests must include the original order number and a short reason.
+
+The document ingestion service supports uploading TXT, CSV, PDF, DOCX, XLS, and XLSX files. Uploaded files are parsed into chunks, embedded into a vector store, and can be combined with lexical retrieval for hybrid search.
+
+Priority support requests should receive an initial response within 4 business hours. Standard support requests should receive an initial response within 2 business days.

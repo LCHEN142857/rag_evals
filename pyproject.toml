@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-evals"
+version = "0.1.0"
+description = "Configurable RAGAS-based evaluation pipeline for RAG applications"
+requires-python = ">=3.10"
+dependencies = [
+  "datasets>=2.18",
+  "httpx>=0.27",
+  "pandas>=2.2",
+  "pydantic>=2.6",
+  "python-dotenv>=1.0",
+  "pyyaml>=6.0",
+  "ragas>=0.1.20",
+  "rich>=13.7",
+  "tenacity>=8.2"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0"
+]
+openai = [
+  "langchain-openai>=0.1.0",
+  "openai>=1.0"
+]
+
+[project.scripts]
+rag-evals = "rag_evals.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

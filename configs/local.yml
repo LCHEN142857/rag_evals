@@ -1,0 +1,38 @@
+base_url: http://localhost:8000
+experiment: baseline
+dataset: datasets/sample_qa.jsonl
+corpus: datasets/sample_corpus
+reports_dir: reports
+
+# Optional auth. Leave auth_token empty for public/test endpoints.
+auth_token: null
+auth_header_name: Authorization
+auth_header_prefix: Bearer
+headers: {}
+
+# Optional corpus upload. Disable if your RAG service already has indexed data.
+upload_corpus: false
+upload_endpoint: /documents/upload
+upload_file_field: file
+upload_response_document_id_path: documentId
+status_endpoint_template: /documents/{document_id}
+status_field_path: status
+completed_status: COMPLETED
+failed_status: FAILED
+poll_interval_seconds: 2
+poll_timeout_seconds: 180
+
+# Query endpoint contract. Adjust these paths to your service response shape.
+query_endpoint: /rag/query
+question_field: question
+model: null
+model_field: model
+session_id: null
+session_id_field: sessionId
+answer_path: answer
+contexts_path: retrieval.contexts
+context_text_path: text
+context_file_path: fileName
+sources_path: sources
+latency_path: totalLatencyMs
+run_ragas: true
